@@ -1,6 +1,6 @@
 // Saves the guide on the phone so it opens with no signal.
 // Change VERSION whenever any file changes, so phones fetch the update.
-const VERSION = "3v-guide-v4";
+const VERSION = "3v-guide-v5";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {

@@ -83,6 +83,7 @@ a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
 .fr{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;min-height:56px;font:inherit;color:inherit;cursor:pointer}.fr b{display:block;font-size:18px}
 .bigov{position:fixed;inset:0;z-index:40;background:var(--card);display:flex;align-items:center;justify-content:center;padding:24px}.bigov>div{max-width:620px;width:100%}.bigfr{font-size:clamp(30px,9vw,52px);font-weight:700;line-height:1.15;color:var(--ink)}.biggen{font-size:18px;color:var(--mut);margin-top:14px}
 .callList li{margin:6px 0}
+.chk{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.chk i{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;color:#fff;font-weight:700}.chk[aria-pressed=true] i{background:var(--ok);border-color:var(--ok)}.chk[aria-pressed=true] span{color:var(--mut);text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -91,6 +92,7 @@ a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
 <main class="wrap">
 <section id="v-today" class="hide">
   <div class="card" id="dayCard"></div>
+  <div class="card" id="checkCard"><h3>Morning check</h3><p class="small mut" style="margin:4px 0 6px">Ninety seconds at breakfast. Clears each day.</p><div id="checkList"></div></div>
   <div class="card" id="leaveCard">
     <h3>Leave-by countdown</h3>
     <p class="small mut" style="margin:4px 0 10px">Where are you skiing? Times are our planning rule; check the live map for actual closing times.</p>
@@ -125,22 +127,19 @@ a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
     <div class="chips" id="condC"></div><div class="cond" id="condOut"></div></div>
   <div class="card" id="weather"><h3>Weather and conditions</h3><p class="small mut" style="margin:4px 0 4px">Official sources; these need signal. Check at breakfast, before crossing a ridge and before lunch.</p>
     <a class="mapl" href="https://meteofrance.com/previsions-meteo-france/SAINT-MARTIN-DE-BELLEVILLE/73440"><span><b>Forecast</b><span class="small mut">Météo-France · Saint-Martin-de-Belleville, which includes Les Menuires</span></span><span class="go">Open</span></a>
-    <a class="mapl" href="https://lesmenuires.com/en/live"><span><b>Resort weather, snow depth and webcams</b><span class="small mut">Les Menuires official, live</span></span><span class="go">Open</span></a>
     <a class="mapl" href="https://www.les3vallees.com/en/live"><span><b>Lifts, pistes and link closing times</b><span class="small mut">Les 3 Vallées live</span></span><span class="go">Open</span></a>
-    <a class="mapl" href="https://www.skipass-lesmenuires.com/en/weatherandopenings"><span><b>Grooming report</b><span class="small mut">Les Menuires ski area</span></span><span class="go">Open</span></a>
     <a class="mapl" href="https://www.les3vallees.com/en/live/webcams-les-menuires"><span><b>Webcams</b><span class="small mut">See the visibility up top before you go</span></span><span class="go">Open</span></a>
     <a class="mapl" href="https://meteofrance.com/"><span><b>Avalanche bulletin</b><span class="small mut">Météo-France · choose the Vanoise massif</span></span><span class="go">Open</span></a>
-    <a class="mapl" href="https://vigilance.meteofrance.fr/fr"><span><b>Weather warnings</b><span class="small mut">Météo-France vigilance map · Savoie</span></span><span class="go">Open</span></a>
     <details><summary>Reading the French</summary><div class="small">
       <p style="margin:0 0 6px"><b>Avalanche risk (risque):</b> 1 faible (low) · 2 limité (moderate) · 3 marqué (considerable) · 4 fort (high) · 5 très fort (very high). It applies off the marked, open pistes. At 3 or more, the guide decides; don't argue for the off-piste.</p>
       <p style="margin:0 0 6px"><b>Iso 0 °C:</b> freezing level. <b>Neige fraîche:</b> fresh snow. <b>Vent fort / rafales:</b> strong wind / gusts: expect high lifts to close. <b>Visibilité réduite / jour blanc:</b> flat light.</p>
-      <p style="margin:0"><b>Vigilance:</b> jaune (yellow) means stay alert; orange or rouge (red) means real danger: stay local.</p></div></details>
+      <p style="margin:0"><b>Weather alerts</b> on the forecast page: jaune (yellow) means stay alert; orange or rouge (red) means stay local.</p></div></details>
   </div>
   <div class="card" id="sectors"><h3 style="margin-bottom:4px">Sectors and routes</h3><p class="small mut" style="margin:0 0 6px">Tap a sector for the lifts there and back.</p><div id="sects"></div></div>
   <div class="card" id="terrain"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h3>Terrain</h3><span class="small mut" id="terCount"></span></div>
     <div class="chips" id="terC" style="margin:10px 0 8px"></div><p class="small" id="terRule" style="margin:0 0 6px"></p><div id="terList"></div></div>
   <div class="card" id="offline"><h3>Before you go: save maps on your phone</h3>
-    <p class="small" style="margin:6px 0 8px">The official app's map can fail without good signal. Open each PDF, then save it to Files (iPhone) or Downloads (Android). Also install the free <a href="https://www.les3vallees.com/en/3-vallees-addict/3-vallees-app/">Les 3 Vallées app</a> for the live map.</p>
+    <p class="small" style="margin:6px 0 8px">The official app's map can fail without good signal. Open each PDF, then save it to Files (iPhone) or Downloads (Android). Also install the free <a href="https://www.les3vallees.com/en/3-vallees-addict/3-vallees-app/">Les 3 Vallées app</a> for the live map. In Google Maps, download the Les Menuires area for offline use too: it covers village streets with no data.</p>
     <div id="mapList"></div>
   </div>
 </section>
@@ -170,6 +169,12 @@ a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
     </ol>
   </div>
   <div class="card"><h3>French help</h3><p class="small mut" style="margin:4px 0 6px">Tap a phrase to show it large.</p><div id="frList"></div></div>
+  <div class="card"><h3>Signs to know</h3><ul style="margin:8px 0 0;padding-left:20px" class="callList">
+    <li><b>Piste poles</b> are numbered, counting down to the bottom of the run. Read the number out to rescuers.</li>
+    <li><b>Yellow and black poles</b> mark a hazard: an obstacle, a crossing or thin snow.</li>
+    <li><b>Avalanche risk sign</b> at lift bases shows a level from 1 to 5. At 3 or more, stay on marked runs.</li>
+    <li><b>Fermé</b> closed · <b>Liaison</b> link to another valley · <b>Dernière montée</b> last ride up · <b>Téléski</b> drag lift · <b>Retour station</b> way back</li>
+  </ul></div>
   <div class="card"><h3 style="margin-bottom:8px">Home base</h3>
     <p style="margin:0"><b>Résidence Les Burons</b><br>La Croisette, 73440 Les Menuires, France</p>
     <p class="small mut" style="margin:6px 0 12px">Show this address to a taxi driver or lift staff if you need help getting back.</p>
@@ -178,7 +183,7 @@ a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
       <dt>Agency</dt><dd>Mountain Collection La Croisette<br><a href="tel:+33479006113">+33 4 79 00 61 13</a></dd>
     </dl>
   </div>
-  <p class="small mut" style="text-align:center;margin:8px 0 0">Guide version 4 · 8 December 2026</p>
+  <p class="small mut" style="text-align:center;margin:8px 0 0">Guide version 5 · 8 December 2026</p>
 </section>
 </main>
 <div id="big" class="bigov hide" role="dialog" aria-label="Phrase"><div><div id="bigFr" class="bigfr"></div><div id="bigEn" class="biggen"></div><button class="btn wide" id="bigClose" style="margin-top:28px">Close</button></div></div>
@@ -320,6 +325,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(b
 renderDay();renderLeave();setInterval(()=>{if(!document.hidden)renderLeave()},30000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderDay();renderLeave()}});
 
+// morning check
+const CHK=[["links","Links between valleys open?","https://www.les3vallees.com/en/live"],["wind","Wind and visibility OK for today's plan?",""],["aval","Avalanche level checked?","https://meteofrance.com/"],["meet","Meeting point and turnaround time agreed?",""],["carre","Carré Neige rescue cover on every pass?",""]];
+function renderCheck(){const v=ls.get("og-check"),done=v&&v.d===ymd(today())?v.k:[];
+  $("checkList").innerHTML=CHK.map(([k,t,u])=>`<button class="chk" data-chk="${k}" aria-pressed="${done.includes(k)}"><i aria-hidden="true">${done.includes(k)?"✓":""}</i><span>${t}</span></button>${u?`<a class="small" href="${u}" style="display:block;margin:-4px 0 6px 38px">Check now (needs signal)</a>`:""}`).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-chk]");if(!b)return;const v=ls.get("og-check"),d=ymd(today());let k=v&&v.d===d?v.k:[];k=k.includes(b.dataset.chk)?k.filter(x=>x!==b.dataset.chk):[...k,b.dataset.chk];ls.set("og-check",{d,k});renderCheck()});
+renderCheck();document.addEventListener("visibilitychange",()=>{if(!document.hidden)renderCheck()});
+
 // where am I
 $("locBtn").onclick=()=>{const o=$("locOut");
   if(!navigator.geolocation){o.textContent="This phone can't share its location here.";return}
@@ -332,7 +344,7 @@ $("locBtn").onclick=()=>{const o=$("locOut");
   },err=>{o.innerHTML=`<div class="small">${err.code===1?"Location is turned off for this app. Turn it on in your phone's settings, or read the nearest piste pole number instead.":"Couldn't get a fix. Move into the open and try again, or use the nearest piste pole number."}</div>`},{enableHighAccuracy:true,timeout:30000,maximumAge:0})};
 
 // french
-const FR=[["I'm lost.","Je suis perdu."],["My friend is hurt.","Mon ami est blessé."],["Please call ski patrol.","Appelez les pisteurs-secouristes, s'il vous plaît."],["Is the link to Les Menuires open?","La liaison vers Les Menuires est-elle ouverte ?"],["Where is the lift to Les Menuires?","Où est la remontée pour Les Menuires ?"],["What's the easiest way down?","Quel est le chemin le plus facile pour descendre ?"],["We're staying at Résidence Les Burons, La Croisette.","Nous logeons à la Résidence Les Burons, à La Croisette."],["Please take us to Résidence Les Burons, La Croisette, Les Menuires.","Pouvez-vous nous emmener à la Résidence Les Burons, La Croisette, Les Menuires ?"],["I don't speak French well.","Je ne parle pas bien français."],["Where are the toilets?","Où sont les toilettes ?"]];
+const FR=[["I'm lost.","Je suis perdu."],["My friend is hurt.","Mon ami est blessé."],["Please call ski patrol.","Appelez les pisteurs-secouristes, s'il vous plaît."],["Is the link to Les Menuires open?","La liaison vers Les Menuires est-elle ouverte ?"],["What's the easiest way down?","Quel est le chemin le plus facile pour descendre ?"],["Please take us to Résidence Les Burons, La Croisette, Les Menuires.","Pouvez-vous nous emmener à la Résidence Les Burons, La Croisette, Les Menuires ?"]];
 $("frList").innerHTML=FR.map(([en,fr],k)=>`<button class="fr" data-fr="${k}"><b>${fr}</b><span class="small mut">${en}</span></button>`).join("");
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fr]");if(!b)return;const [en,fr]=FR[+b.dataset.fr];$("bigFr").textContent=fr;$("bigEn").textContent=en;$("big").classList.remove("hide")});
 $("bigClose").onclick=()=>$("big").classList.add("hide");
