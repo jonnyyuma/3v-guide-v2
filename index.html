@@ -144,6 +144,7 @@ a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
       <dt>Agency</dt><dd>Mountain Collection La Croisette<br><a href="tel:+33479006113">+33 4 79 00 61 13</a></dd>
     </dl>
   </div>
+  <p class="small mut" style="text-align:center;margin:8px 0 0">Guide version 2 · 8 December 2026</p>
 </section>
 </main>
 <nav class="tabs" aria-label="Main">
@@ -254,6 +255,7 @@ function status(){const s=$("status");
   if(navigator.serviceWorker.controller){s.textContent=navigator.onLine?"Saved for offline use ✓":"No signal: working offline ✓";s.classList.add("ok")}
   else s.textContent="Getting ready for offline use…"}
 addEventListener("online",status);addEventListener("offline",status);
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(status,300)).catch(()=>{$("status").textContent="Couldn't save for offline use. Reopen with signal."});
   navigator.serviceWorker.addEventListener("controllerchange",status)}
 status();
