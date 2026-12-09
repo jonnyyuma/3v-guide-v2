@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>3 Vallées Guide</title>
 <meta name="theme-color" content="#000091">
+<meta name="description" content="Offline mountain guide for Les 3 Vallées: today's plan, routes, terrain, emergency help.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="3 Vallées">
@@ -73,14 +74,32 @@ a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
 .hero .top{padding:12px 16px 12px;align-items:center}
 .status{font-size:13px;color:var(--mut);margin-top:2px}
 .status.ok{color:var(--ok)}
-.tabs{grid-template-columns:repeat(2,1fr)}
+.tabs{grid-template-columns:repeat(3,1fr)}
+.dayh{font-size:28px;line-height:1.1;margin:4px 0 6px}
+.leave{font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.leave.late{color:var(--red)}
+.wkrow{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.wkrow b.d{flex:none;width:52px}.wkrow.now{background:var(--soft);margin:0 -16px;padding:10px 16px}
+.coord{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;user-select:all}
+.fr{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;min-height:56px;font:inherit;color:inherit;cursor:pointer}.fr b{display:block;font-size:18px}
+.bigov{position:fixed;inset:0;z-index:40;background:var(--card);display:flex;align-items:center;justify-content:center;padding:24px}.bigov>div{max-width:620px;width:100%}.bigfr{font-size:clamp(30px,9vw,52px);font-weight:700;line-height:1.15;color:var(--ink)}.biggen{font-size:18px;color:var(--mut);margin-top:14px}
+.callList li{margin:6px 0}
 </style>
 </head>
 <body>
 <div id="banner" class="banner hide" role="status"></div>
 <header class="hero"><div class="top"><div><div class="sign" style="font-size:15px">Les 3 Vallées · Les Menuires</div><div><span class="sign" id="cd" style="font-size:34px;font-weight:700">–</span> <span id="cdl"></span></div><div class="status" id="status">Getting ready for offline use…</div></div></div></header>
 <main class="wrap">
-<section id="v-maps">
+<section id="v-today" class="hide">
+  <div class="card" id="dayCard"></div>
+  <div class="card" id="leaveCard">
+    <h3>Leave-by countdown</h3>
+    <p class="small mut" style="margin:4px 0 10px">Where are you skiing? Times are our planning rule; check the live map for actual closing times.</p>
+    <div class="chips" id="leaveC"></div>
+    <div id="leaveOut" style="margin-top:14px"></div>
+  </div>
+  <div class="card"><h3 style="margin-bottom:6px">The week</h3><div id="weekList"></div></div>
+</section>
+<section id="v-maps" class="hide">
   <h2 style="margin-top:4px">On the mountain</h2>
   <div class="jump scroll"><a href="#" data-jump="weather">Weather</a><a href="#" data-jump="sectors">Routes</a><a href="#" data-jump="terrain">Terrain</a><a href="#" data-jump="offline">Offline maps</a></div>
   <div class="card" style="padding:12px">
@@ -136,6 +155,21 @@ a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
     </dl>
     <p class="small" style="margin:10px 0 0">Works with no signal, but calling needs a network: 112 works on any available network. Save these in your contacts too.</p>
   </div>
+  <div class="card" id="whereCard">
+    <h3>Where am I?</h3>
+    <p class="small mut" style="margin:4px 0 12px">Uses GPS, which works without signal. Read the numbers to 112 or ski patrol.</p>
+    <button class="btn wide" id="locBtn">Show my location</button>
+    <div id="locOut" aria-live="polite" style="margin-top:12px"></div>
+  </div>
+  <div class="card"><h3>Calling for help</h3>
+    <ol style="margin:8px 0 0;padding-left:20px" class="callList">
+      <li><b>Where:</b> the run name and the number on the nearest piste pole, or your GPS coordinates.</li>
+      <li><b>What happened</b> and how many people are hurt.</li>
+      <li><b>Your phone number</b>, and keep the phone on.</li>
+      <li>Plant crossed skis or a board upright above the injured person so others see you.</li>
+    </ol>
+  </div>
+  <div class="card"><h3>French help</h3><p class="small mut" style="margin:4px 0 6px">Tap a phrase to show it large.</p><div id="frList"></div></div>
   <div class="card"><h3 style="margin-bottom:8px">Home base</h3>
     <p style="margin:0"><b>Résidence Les Burons</b><br>La Croisette, 73440 Les Menuires, France</p>
     <p class="small mut" style="margin:6px 0 12px">Show this address to a taxi driver or lift staff if you need help getting back.</p>
@@ -144,10 +178,12 @@ a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
       <dt>Agency</dt><dd>Mountain Collection La Croisette<br><a href="tel:+33479006113">+33 4 79 00 61 13</a></dd>
     </dl>
   </div>
-  <p class="small mut" style="text-align:center;margin:8px 0 0">Guide version 3 · 8 December 2026</p>
+  <p class="small mut" style="text-align:center;margin:8px 0 0">Guide version 4 · 8 December 2026</p>
 </section>
 </main>
+<div id="big" class="bigov hide" role="dialog" aria-label="Phrase"><div><div id="bigFr" class="bigfr"></div><div id="bigEn" class="biggen"></div><button class="btn wide" id="bigClose" style="margin-top:28px">Close</button></div></div>
 <nav class="tabs" aria-label="Main">
+  <a href="#today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Today</a>
   <a href="#mountain"><svg viewBox="0 0 24 24"><path d="M3 20 10 7l4 7 2-3 5 9Z"/></svg>Mountain</a>
   <a href="#help"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 6h12l2 3-2 3H5Z"/></svg>Help</a>
 </nav>
@@ -249,9 +285,64 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-tf],[data-
 document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();const t=$(a.dataset.jump);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
 
 renderTer();
-function route(){const h=(location.hash||"#mountain").slice(1),v=h==="help"?"help":"maps";
-  $("v-maps").classList.toggle("hide",v!=="maps");$("v-help").classList.toggle("hide",v!=="help");
-  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",(a.getAttribute("href")==="#help")===(v==="help")?"page":"false"));scrollTo(0,0)}
+
+// today
+const DAYS=[
+ {t:"Les Menuires",s:"local",plan:"Warm up on Roc and Becca. Finish early.",why:"Quiet day after changeover. Learn the way home."},
+ {t:"La Masse and Saint-Martin",s:"local",plan:"La Masse in the morning sun, then Jérusalem down to Saint-Martin for a village lunch.",why:"Local and scenic. Check the lifts back up from Saint-Martin."},
+ {t:"Guided day",s:"guide",plan:"With the guide, if the forecast is good. Read the avalanche bulletin the evening before.",why:"Fresh legs. If the weather is poor, swap with tomorrow."},
+ {t:"Easy local day",s:"local",plan:"Easy local runs or a long lunch. Guided day instead if yesterday's weather was poor.",why:"Recovery or backup date."},
+ {t:"Méribel and Mont Vallon",s:"meribel",plan:"Méribel and Mont Vallon, or Courchevel if everyone is strong. Light Tour race to watch in the evening.",why:"One distant day."},
+ {t:"Val Thorens and Orelle",s:"vt",plan:"Val Thorens and Orelle on a calm, clear day; otherwise favourite runs.",why:"Highest, coldest terrain only on the best forecast."},
+ {t:"Last day",s:"local",plan:"Favourite runs near the apartment, with a firm finish time.",why:"Travel day."}];
+const LEAVE={local:["Les Menuires",null],vt:["Val Thorens","14:45"],orelle:["Orelle","14:00"],meribel:["Méribel","14:15"],vallon:["Mont Vallon","14:00"],courch:["Courchevel","13:00"]};
+const dayIdx=()=>{const t=today();if(t<SKI1||t>SKIN)return -1;return Math.round((t-SKI1)/864e5)};
+let lv=(()=>{const v=ls.get("og-leave");return v&&v.d===ymd(today())?v.k:null})();
+function defaultLeave(){const i=dayIdx();if(i<0)return "local";const s=DAYS[i].s;return LEAVE[s]?s:"local"}
+function renderDay(){const i=dayIdx(),t=today();
+  if(i>=0){const d=DAYS[i];$("dayCard").innerHTML=`<div class="small mut">Ski day ${i+1} of 7 · ${fmt(t)}</div><h2 class="dayh">${d.t}</h2><p style="margin:0 0 6px">${d.plan}</p><p class="small mut" style="margin:0 0 12px">${d.why} Swap days around the weather and how everyone feels.</p><a class="btn wide" href="#mountain" data-goto="${d.s==="guide"?"terrain":"sectors"}">${d.s==="guide"?"Terrain and guide-only runs":"Routes for today"}</a>`}
+  else if(t<SKI1){const n=Math.round((SKI1-t)/864e5);$("dayCard").innerHTML=`<div class="small mut">Before the trip</div><h2 class="dayh">First ski day in ${n} day${n===1?"":"s"}</h2><p style="margin:0 0 12px">Each ski day, this card shows that day's plan and the routes. Browse the week below.</p><a class="btn wide" href="#mountain" data-goto="offline">Save the trail maps to this phone</a>`}
+  else $("dayCard").innerHTML='<h2 class="dayh">That\'s a wrap</h2><p style="margin:0">Hope it was a great week.</p>';
+  $("weekList").innerHTML=DAYS.map((d,k)=>`<div class="wkrow ${k===i?"now":""}"><b class="d">Day ${k+1}</b><div><b>${d.t}</b><div class="small mut">${d.plan}</div></div></div>`).join("");
+}
+function renderLeave(){if(!LEAVE[lv])lv=defaultLeave();
+  $("leaveC").innerHTML=Object.keys(LEAVE).map(k=>`<button class="chip" data-lv="${k}" aria-pressed="${lv===k}">${LEAVE[k][0]}</button>`).join("");
+  const [name,time]=LEAVE[lv];
+  if(!time){$("leaveOut").innerHTML='<div class="small">Home sector: no link to make. Lifts close around 16:30; check the live map.</div>';return}
+  const [h,m]=time.split(":").map(Number),now=new Date(),dl=new Date(now);dl.setHours(h,m,0,0);const mins=Math.round((dl-now)/6e4);
+  let big,sub;
+  if(mins>0){const hh=Math.floor(mins/60),mm=mins%60;big=(hh?hh+" h ":"")+mm+" min";sub=`until you should leave ${name} (${time})`}
+  else{big="Head home now";sub=`It's past ${time}, the planned time to leave ${name}.`}
+  $("leaveOut").innerHTML=`<div class="leave ${mins<=0?"late":""}">${big}</div><div class="small" style="margin-top:6px">${sub}</div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lv]");if(b){lv=b.dataset.lv;ls.set("og-leave",{d:ymd(today()),k:lv});renderLeave()}
+  const g=e.target.closest("[data-goto]");if(g){setTimeout(()=>{const el=$(g.dataset.goto);if(el)el.scrollIntoView({block:"start"})},150)}});
+renderDay();renderLeave();setInterval(()=>{if(!document.hidden)renderLeave()},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){renderDay();renderLeave()}});
+
+// where am I
+$("locBtn").onclick=()=>{const o=$("locOut");
+  if(!navigator.geolocation){o.textContent="This phone can't share its location here.";return}
+  o.innerHTML='<div class="small mut">Finding you… this can take up to 30 seconds outdoors.</div>';
+  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,acc=Math.round(p.coords.accuracy),alt=p.coords.altitude;
+    const t=new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+    o.innerHTML=`<div class="coord">${la.toFixed(5)}<br>${lo.toFixed(5)}</div><div class="small" style="margin-top:6px">Within about ${acc} m${alt!=null?" · altitude "+Math.round(alt)+" m":""} · at ${t}</div><div class="small mut" style="margin-top:6px">Say: "latitude ${la.toFixed(5)} north, longitude ${lo.toFixed(5)} east".</div><button class="btn ghost wide" id="locCopy" style="margin-top:10px">Copy to send by text</button>`;
+    o.scrollIntoView({block:"center",behavior:"smooth"});
+    $("locCopy").onclick=async()=>{try{await navigator.clipboard.writeText(la.toFixed(5)+", "+lo.toFixed(5));flash("Copied")}catch(e){flash("Couldn't copy. Read the numbers out instead.")}};
+  },err=>{o.innerHTML=`<div class="small">${err.code===1?"Location is turned off for this app. Turn it on in your phone's settings, or read the nearest piste pole number instead.":"Couldn't get a fix. Move into the open and try again, or use the nearest piste pole number."}</div>`},{enableHighAccuracy:true,timeout:30000,maximumAge:0})};
+
+// french
+const FR=[["I'm lost.","Je suis perdu."],["My friend is hurt.","Mon ami est blessé."],["Please call ski patrol.","Appelez les pisteurs-secouristes, s'il vous plaît."],["Is the link to Les Menuires open?","La liaison vers Les Menuires est-elle ouverte ?"],["Where is the lift to Les Menuires?","Où est la remontée pour Les Menuires ?"],["What's the easiest way down?","Quel est le chemin le plus facile pour descendre ?"],["We're staying at Résidence Les Burons, La Croisette.","Nous logeons à la Résidence Les Burons, à La Croisette."],["Please take us to Résidence Les Burons, La Croisette, Les Menuires.","Pouvez-vous nous emmener à la Résidence Les Burons, La Croisette, Les Menuires ?"],["I don't speak French well.","Je ne parle pas bien français."],["Where are the toilets?","Où sont les toilettes ?"]];
+$("frList").innerHTML=FR.map(([en,fr],k)=>`<button class="fr" data-fr="${k}"><b>${fr}</b><span class="small mut">${en}</span></button>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fr]");if(!b)return;const [en,fr]=FR[+b.dataset.fr];$("bigFr").textContent=fr;$("bigEn").textContent=en;$("big").classList.remove("hide")});
+$("bigClose").onclick=()=>$("big").classList.add("hide");
+$("big").addEventListener("click",e=>{if(e.target.id==="big")$("big").classList.add("hide")});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("big").classList.add("hide")});
+
+function route(){const h=(location.hash||"").slice(1);let v=h==="help"?"help":h==="mountain"?"maps":h==="today"?"today":"today";
+  ["today","maps","help"].forEach(k=>$("v-"+k).classList.toggle("hide",k!==v));
+  const href={today:"#today",maps:"#mountain",help:"#help"}[v];
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")===href?"page":"false"));scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 function status(){const s=$("status");
   if(!("serviceWorker" in navigator)){s.textContent="This browser can't save the guide for offline use.";return}
