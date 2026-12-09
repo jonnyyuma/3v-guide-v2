@@ -144,7 +144,7 @@ a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
       <dt>Agency</dt><dd>Mountain Collection La Croisette<br><a href="tel:+33479006113">+33 4 79 00 61 13</a></dd>
     </dl>
   </div>
-  <p class="small mut" style="text-align:center;margin:8px 0 0">Guide version 2 · 8 December 2026</p>
+  <p class="small mut" style="text-align:center;margin:8px 0 0">Guide version 3 · 8 December 2026</p>
 </section>
 </main>
 <nav class="tabs" aria-label="Main">
@@ -201,7 +201,7 @@ const ol=a=>a.length?`<ol style="margin:4px 0 8px;padding-left:20px">${a.map(x=>
 $("sects").innerHTML=SECT.map(s=>`<details class="sect" style="border-top:1px solid var(--line)"><summary><b>${s.n}</b><span class="lb">${s.lb}</span></summary><div class="small" style="padding-bottom:10px"><p style="margin:0 0 6px"><b>Best when:</b> ${s.best}</p><p style="margin:0 0 6px"><b>Runs:</b> ${s.runs}</p>${s.to.length?`<b>Getting there</b>${ol(s.to)}<b>Getting home</b>${ol(s.home)}`:""}<p style="margin:0"><b>Watch for:</b> ${s.watch}</p></div></details>`).join("")+'<p class="small mut" style="margin:8px 0 0">Lift names from the official 3 Vallées itineraries and our planning doc. Confirm each on the live map: lifts change for works. If a link closes, ask lift staff for the alternative; never take an off-piste shortcut.</p>';
 
 // terrain
-const TT={piste:["Pistes","Marked and patrolled. Ours to ski on our own; check grading and grooming on the day."],lr:["Liberty Ride","Marked, avalanche-controlled, ungroomed. Fine on our own when open; skip when firm or visibility is poor. Orange-bordered freeride runs (Courchevel couloirs) are not for us."],guide:["Guide only","Unmarked, no avalanche control. Only with the guide, with transceiver, shovel and probe."]};
+const TT={piste:["Pistes","Marked and patrolled. Ours to ski on our own; check grading and grooming on the day."],lr:["Ungroomed zones","Marked, avalanche-controlled, ungroomed runs inside the ski area: Liberty Ride in Les Menuires, natural runs elsewhere. Fine on our own when open; skip when firm or visibility is poor. Steep couloirs (Grand Couloir, Ibex, Saulire Vertical Experience) are not for us."],guide:["Guide only","Unmarked, no avalanche control. Only with the guide, with transceiver, shovel and probe."]};
 const GR={b:["Blue","#1f5fd1"],r:["Red","#e1000f"],k:["Black","#101a3a"],o:["Off-piste","#e06c00"],u:["Ungroomed","#e06c00"]};
 const TER=[
  ["rocbecca","piste","","Roc and Becca groomers","Les Menuires","Home slopes, day 1. Learn the way back to Les Burons."],
@@ -221,6 +221,9 @@ const TER=[
  ["lrmasse","lr","u","La Masse Liberty Ride","Pointe de la Masse gondola","Look at the slope and snow before committing."],
  ["pylones","lr","u","Pylônes Liberty Ride","Sunny Express chair","Nearest to the apartment. Check it's open on the live map."],
  ["riondaz","lr","u","Riondaz Liberty Ride","Saint-Martin Express chair","Black-rated. Not an introduction."],
+ ["julie","lr","r","Julie (Back to the Wild)","Méribel-Mottaret · Combes and Roc de Tougne chairs","North-facing natural red. Good first step on a Méribel day."],
+ ["bartavelle","lr","k","Bartavelle (Back to the Wild)","Méribel-Mottaret · Combes and Roc de Tougne chairs","Ungroomed black, north-facing. Only if Julie felt easy."],
+ ["freeridelab","lr","u","Freeride Lab","Courchevel Saulire · Pas du Lac or Saulire Express, then a 20-minute hike","Two big ungroomed runs (600 m and 1,000 m drops). Strong legs and fresh snow only. The Creux Noir cirque beside it is guide only."],
  ["lou","guide","o","Lac du Lou descent","Lou Valley","Our guided-day plan. Watch the video chapter together first."],
  ["yvoses","guide","o","Lac Noir and Les Yvoses","La Masse",""],
  ["fruit","guide","o","Vallon du Fruit","Mont Vallon",""],
