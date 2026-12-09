@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3 Vallées Guide</title>
+<meta name="theme-color" content="#000091">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="3 Vallées">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+/* VOICE: calm, practical coach; few words, big targets.
+   IDEA: a crisp French piste sign — white ground, bleu France lettering, a tricolour edge.
+   PICTURE: pale blue ridge line with the countdown set into the sky.
+   COLOUR+TYPE: bleu #000091, blanc, rouge #e1000f; Barlow Condensed signs, Barlow body.
+   LAYOUT: one column, bottom tab bar, cards stack; workout mode is a full-screen checklist. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fc,#0b1020);--card:light-dark(#fff,#141a30);--ink:light-dark(#101a3a,#eef1fa);--mut:light-dark(#56607e,#a3acc8);--line:light-dark(#e1e6f2,#262e4d);--g:#000091;--g2:#2a3cc4;--red:#e1000f;--ok:light-dark(#000091,#8fa2ff);--sky:light-dark(#eaf0fc,#18213f);--soft:light-dark(#eef2fc,#1a2242);--hero:light-dark(#fff,#0f1530);--hink:light-dark(#000091,#eef1fa);--ridge:light-dark(#d5def4,#1f2a55);--cap:light-dark(#fff,#c9d3f0);--dash:light-dark(#a9b5d6,#46507a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,.sign{font-family:system-ui,-apple-system,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:26px;margin:0 0 12px}h3{font-size:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--g);color:#fff;font-weight:600;font-size:17px}
+:root[data-theme=dark] .btn,.btn.alt{background:var(--g2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.red{background:var(--red)}.btn.wide{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.banner{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:30;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:15px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2);max-width:560px;margin:0 auto}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;margin:0}
+.kv dt{color:var(--mut);font-size:14px}.kv dd{margin:0}
+.sos{background:var(--red);color:#fff;border:0}
+.sos a{color:#fff}
+.num{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:34px;font-weight:700;white-space:nowrap}
+ul.t{margin:6px 0 0;padding-left:20px}ul.t li{margin:4px 0}
+a{color:var(--g2)}:root[data-theme=dark] a{color:#a9b8ff}
+
+.schem{background:var(--sky);border-radius:12px;overflow:hidden}
+.schem svg{display:block;width:100%;height:auto}
+.schem text{font:600 13px system-ui,sans-serif;fill:var(--ink)}
+.schem .t2{font:500 11.5px system-ui,sans-serif;fill:var(--mut)}
+.mapl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:52px}
+.mapl b{display:block}.mapl .go{color:var(--g2);font-weight:600;white-space:nowrap}
+:root[data-theme=dark] .mapl .go{color:#a9b8ff}
+.sect summary{justify-content:space-between;color:var(--ink);gap:4px 10px;flex-wrap:wrap;padding:6px 0}
+.sect summary .lb{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;color:var(--red)}
+.cond{margin-top:10px;display:grid;gap:6px}
+.ter{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.ter .chip{flex:none}.grade{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mut)}.grade i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.jump{display:flex;gap:8px;margin:0 0 12px}.jump a{flex:none;padding:8px 14px;border-radius:18px;background:var(--soft);color:var(--g2);text-decoration:none;font-weight:600;font-size:15px}
+:root[data-theme=dark] .jump a{color:#a9b8ff}
+
+
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;text-decoration:none;color:var(--mut);font-weight:600;font-size:14px;gap:2px}
+.tabs a[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+
+.hero{background:var(--hero);color:var(--hink);border-bottom:6px solid;border-image:linear-gradient(90deg,#000091 0 33.3%,#fff 33.3% 66.6%,#e1000f 66.6%) 1;padding-top:env(safe-area-inset-top)}
+.hero .top{max-width:680px;margin:0 auto;display:flex;justify-content:space-between}
+.hero .top{padding:12px 16px 12px;align-items:center}
+.status{font-size:13px;color:var(--mut);margin-top:2px}
+.status.ok{color:var(--ok)}
+.tabs{grid-template-columns:repeat(2,1fr)}
+</style>
+</head>
+<body>
+<div id="banner" class="banner hide" role="status"></div>
+<header class="hero"><div class="top"><div><div class="sign" style="font-size:15px">Les 3 Vallées · Les Menuires</div><div><span class="sign" id="cd" style="font-size:34px;font-weight:700">–</span> <span id="cdl"></span></div><div class="status" id="status">Getting ready for offline use…</div></div></div></header>
+<main class="wrap">
+<section id="v-maps">
+  <h2 style="margin-top:4px">On the mountain</h2>
+  <div class="jump scroll"><a href="#" data-jump="weather">Weather</a><a href="#" data-jump="sectors">Routes</a><a href="#" data-jump="terrain">Terrain</a><a href="#" data-jump="offline">Offline maps</a></div>
+  <div class="card" style="padding:12px">
+    <div class="schem"><svg viewBox="0 0 360 300" role="img" aria-label="Sketch of the three valleys: Belleville valley on the left with Saint-Martin, Les Menuires and Val Thorens, Orelle beyond it; Méribel in the middle; Courchevel on the right. Head-home times are marked on each sector.">
+      <g fill="none" style="stroke:var(--dash)" stroke-width="2" stroke-dasharray="5 5"><path d="M120 20 L120 290"/><path d="M240 20 L240 290"/><path d="M40 250 L110 250"/></g>
+      <g style="stroke:var(--ok)" stroke-width="3" fill="none"><path d="M62 72 L62 140 L62 214"/><path d="M62 140 L178 128"/><path d="M178 128 L300 120"/><path d="M178 128 L178 206"/><path d="M62 214 L40 268"/></g>
+      <g style="fill:var(--ok)"><circle cx="62" cy="72" r="7"/><circle cx="62" cy="214" r="7"/><circle cx="40" cy="268" r="7"/><circle cx="178" cy="128" r="7"/><circle cx="178" cy="206" r="7"/><circle cx="300" cy="120" r="7"/><circle cx="300" cy="62" r="6"/></g>
+      <path d="M300 62 L300 120" style="stroke:var(--ok)" stroke-width="3"/>
+      <circle cx="62" cy="140" r="11" fill="#e1000f"/><circle cx="62" cy="140" r="4" fill="#fff"/>
+      <text x="74" y="76">Saint-Martin</text><text x="74" y="91" class="t2">local · any time</text>
+      <text x="80" y="162">Les Menuires</text><text x="80" y="177" class="t2">home · Burons</text>
+      <text x="74" y="211">Val Thorens</text><text x="74" y="226" class="t2">home by 14:45</text>
+      <text x="54" y="272">Orelle</text><text x="54" y="287" class="t2">home by 14:00</text>
+      <text x="190" y="119">Méribel</text><text x="190" y="139" class="t2">leave by 14:15</text>
+      <text x="190" y="203">Mont Vallon</text><text x="190" y="218" class="t2">leave by 14:00</text>
+      <text x="290" y="106" text-anchor="end">Courchevel</text><text x="252" y="149" class="t2">turn back 13:00</text>
+      <text x="248" y="48">La Tania</text>
+      <text x="8" y="16" class="t2">Belleville</text><text x="128" y="16" class="t2">Méribel valley</text><text x="248" y="16" class="t2">Courchevel</text>
+    </svg></div>
+    <p class="small mut" style="margin:10px 0 0">A sketch, not to scale. Times are our planning rule: be back on the Les Menuires side 60–90 minutes before the last links close (around 16:25). Check the actual closing times on the live map every day.</p>
+  </div>
+  <div class="card"><h3>Which way today?</h3><p class="small mut" style="margin:4px 0 10px">Tap the conditions.</p>
+    <div class="chips" id="condC"></div><div class="cond" id="condOut"></div></div>
+  <div class="card" id="weather"><h3>Weather and conditions</h3><p class="small mut" style="margin:4px 0 4px">Official sources; these need signal. Check at breakfast, before crossing a ridge and before lunch.</p>
+    <a class="mapl" href="https://meteofrance.com/previsions-meteo-france/SAINT-MARTIN-DE-BELLEVILLE/73440"><span><b>Forecast</b><span class="small mut">Météo-France · Saint-Martin-de-Belleville, which includes Les Menuires</span></span><span class="go">Open</span></a>
+    <a class="mapl" href="https://lesmenuires.com/en/live"><span><b>Resort weather, snow depth and webcams</b><span class="small mut">Les Menuires official, live</span></span><span class="go">Open</span></a>
+    <a class="mapl" href="https://www.les3vallees.com/en/live"><span><b>Lifts, pistes and link closing times</b><span class="small mut">Les 3 Vallées live</span></span><span class="go">Open</span></a>
+    <a class="mapl" href="https://www.skipass-lesmenuires.com/en/weatherandopenings"><span><b>Grooming report</b><span class="small mut">Les Menuires ski area</span></span><span class="go">Open</span></a>
+    <a class="mapl" href="https://www.les3vallees.com/en/live/webcams-les-menuires"><span><b>Webcams</b><span class="small mut">See the visibility up top before you go</span></span><span class="go">Open</span></a>
+    <a class="mapl" href="https://meteofrance.com/"><span><b>Avalanche bulletin</b><span class="small mut">Météo-France · choose the Vanoise massif</span></span><span class="go">Open</span></a>
+    <a class="mapl" href="https://vigilance.meteofrance.fr/fr"><span><b>Weather warnings</b><span class="small mut">Météo-France vigilance map · Savoie</span></span><span class="go">Open</span></a>
+    <details><summary>Reading the French</summary><div class="small">
+      <p style="margin:0 0 6px"><b>Avalanche risk (risque):</b> 1 faible (low) · 2 limité (moderate) · 3 marqué (considerable) · 4 fort (high) · 5 très fort (very high). It applies off the marked, open pistes. At 3 or more, the guide decides; don't argue for the off-piste.</p>
+      <p style="margin:0 0 6px"><b>Iso 0 °C:</b> freezing level. <b>Neige fraîche:</b> fresh snow. <b>Vent fort / rafales:</b> strong wind / gusts: expect high lifts to close. <b>Visibilité réduite / jour blanc:</b> flat light.</p>
+      <p style="margin:0"><b>Vigilance:</b> jaune (yellow) means stay alert; orange or rouge (red) means real danger: stay local.</p></div></details>
+  </div>
+  <div class="card" id="sectors"><h3 style="margin-bottom:4px">Sectors and routes</h3><p class="small mut" style="margin:0 0 6px">Tap a sector for the lifts there and back.</p><div id="sects"></div></div>
+  <div class="card" id="terrain"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><h3>Terrain</h3><span class="small mut" id="terCount"></span></div>
+    <div class="chips" id="terC" style="margin:10px 0 8px"></div><p class="small" id="terRule" style="margin:0 0 6px"></p><div id="terList"></div></div>
+  <div class="card" id="offline"><h3>Before you go: save maps on your phone</h3>
+    <p class="small" style="margin:6px 0 8px">The official app's map can fail without good signal. Open each PDF, then save it to Files (iPhone) or Downloads (Android). Also install the free <a href="https://www.les3vallees.com/en/3-vallees-addict/3-vallees-app/">Les 3 Vallées app</a> for the live map.</p>
+    <div id="mapList"></div>
+  </div>
+</section>
+<section id="v-help" class="hide">
+  <div class="card sos">
+    <h2 style="margin-bottom:6px">Emergency</h2>
+    <div class="num"><a href="tel:112">112</a></div>
+    <dl class="kv" style="grid-template-columns:150px minmax(0,1fr)">
+      <dt style="color:#ffe3de">Les Menuires patrol</dt><dd><a href="tel:+33479006447">+33 4 79 00 64 47</a></dd>
+      <dt style="color:#ffe3de">Val Thorens patrol</dt><dd><a href="tel:+33479000180">+33 4 79 00 01 80</a></dd>
+      <dt style="color:#ffe3de">Guide</dt><dd>To be added once booked</dd>
+    </dl>
+    <p class="small" style="margin:10px 0 0">Works with no signal, but calling needs a network: 112 works on any available network. Save these in your contacts too.</p>
+  </div>
+  <div class="card"><h3 style="margin-bottom:8px">Home base</h3>
+    <p style="margin:0"><b>Résidence Les Burons</b><br>La Croisette, 73440 Les Menuires, France</p>
+    <p class="small mut" style="margin:6px 0 12px">Show this address to a taxi driver or lift staff if you need help getting back.</p>
+    <a class="btn wide" href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%A9sidence%20Les%20Burons%2C%20La%20Croisette%2C%20Les%20Menuires">Open in Google Maps</a><p class="small mut" style="margin:6px 0 0">Google Maps needs signal.</p>
+    <dl class="kv" style="margin-top:14px;grid-template-columns:120px minmax(0,1fr)">
+      <dt>Agency</dt><dd>Mountain Collection La Croisette<br><a href="tel:+33479006113">+33 4 79 00 61 13</a></dd>
+    </dl>
+  </div>
+</section>
+</main>
+<nav class="tabs" aria-label="Main">
+  <a href="#mountain"><svg viewBox="0 0 24 24"><path d="M3 20 10 7l4 7 2-3 5 9Z"/></svg>Mountain</a>
+  <a href="#help"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 6h12l2 3-2 3H5Z"/></svg>Help</a>
+</nav>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const fmt=d=>d.toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric"});
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function flash(t){const b=$("banner");b.textContent=t;b.classList.remove("hide");clearTimeout(flash.t);flash.t=setTimeout(()=>b.classList.add("hide"),4000)}
+const DEP=new Date(2027,0,22),SKI1=new Date(2027,0,24),SKIN=new Date(2027,0,30);
+function header(){const t=today(),n=Math.round((DEP-t)/864e5);
+  if(n>0){$("cd").textContent=n;$("cdl").textContent=n===1?"day to departure":"days to departure"}
+  else if(t>=SKI1&&t<=SKIN){$("cd").textContent="Day "+(Math.round((t-SKI1)/864e5)+1);$("cdl").textContent="of seven ski days"}
+  else{$("cd").textContent="Bon voyage";$("cdl").textContent=""}}
+header();document.addEventListener("visibilitychange",()=>{if(!document.hidden)header()});
+// maps
+const CT="https://assets.ctfassets.net/4a1jxa5u6hbl/";
+const MAPS=[
+ ["Les 3 Vallées trail map","2027 · the whole area","6tyyeH3bwKdpWWFAmq9AYm/ae4e57ae77165a05e094a658c2414431/Plan3V-2027-3Vallees-BD-01.pdf"],
+ ["Les Menuires–Saint-Martin","2027 · home sector, every day","7wa5VzMCiWep32Wy2KzM8O/f33fcaf3d6e44daee44f79de13de9859/Plan3V-2027-Stations-BD-08-MENUIRES.pdf"],
+ ["Méribel","2027 · Méribel and Mont Vallon","11w3Ep3NjqI2mi3sX2i44S/88d7d0a860bca2877e4ff2f02b25ec2a/Plan3V-2027-Stations-BD-11-MERIBEL.pdf"],
+ ["Courchevel","2027 · Courchevel and La Tania","5m7urlfB8FBkTzfhWnXq95/896f97bb66e85ed18c681f2cb92ac40a/Plan3V-2027-Stations-BD-13-COURCH.pdf"],
+ ["Val Thorens–Orelle","2024–25, latest posted · check lift names","3ObrzAylfswxtq6xiYFLYQ/532b5d2793635882575c1a88701061fe/24-25-plan-val-thorens-orelle-les3vallees.pdf"],
+ ["Les Menuires village","Streets, shops and buses around La Croisette","1RSNSpvr23oHdGlfFsYvam/816bc86eab0831d8be91ad23d608ef64/24-25-plan-station-les-menuires-les3vallees.pdf"]];
+$("mapList").innerHTML=MAPS.map(m=>`<a class="mapl" href="${CT+m[2]}"><span><b>${m[0]}</b><span class="small mut">${m[1]}</span></span><span class="go">PDF</span></a>`).join("")+'<a class="mapl" href="https://www.skipass-lesmenuires.com/en/download"><span><b>All official maps</b><span class="small mut">If a link above has moved</span></span><span class="go">Open</span></a>';
+const COND={clear:["Clear and calm","La Masse, Mont Vallon, Orelle, high viewpoints","Nothing in particular"],flat:["Snow or flat light","Stay local; Saint-Martin's tree-lined lower slopes","Cross-valley days and exposed ridges"],wind:["Windy","Lower, sheltered runs; recheck the links through the day","Orelle, Cime Caron and ridges"],cold:["Cold and firm","Groomed runs in the sun: La Masse mornings, Mont de la Chambre afternoons","Ungroomed blacks"],fresh:["Fresh snow","Open marked pistes; the guided day","Unmarked terrain without the guide"],crowd:["Busy","Cross valleys before 10:00; La Masse is often quieter","Main links at midday"]};
+let cond=null;
+function renderCond(){$("condC").innerHTML=Object.keys(COND).map(k=>`<button class="chip" data-cond="${k}" aria-pressed="${cond===k}">${COND[k][0]}</button>`).join("");
+  $("condOut").innerHTML=cond?`<div><b>Go:</b> ${COND[cond][1]}</div><div><b>Avoid:</b> ${COND[cond][2]}</div>`:""}
+renderCond();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cond]");if(b){cond=cond===b.dataset.cond?null:b.dataset.cond;renderCond()}});
+const SECT=[
+ {n:"Les Menuires",lb:"Home",best:"First day; any weather",runs:"Groomed blues and reds on Roc and Becca. Learn the way back to Les Burons on day 1.",watch:"Nearest ungroomed zone: Pylônes Liberty Ride (Sunny Express) when open.",to:[],home:[]},
+ {n:"La Masse and Saint-Martin",lb:"Local",best:"Clear mornings; La Masse gets the morning sun. Best flat-light option (trees lower down).",runs:"Pointe de la Masse gondola; Bouquetin and Vallons; Fred Covili red if groomed. Saint-Martin: Jérusalem blue, Grand Lac, Pelozet, Verdet.",watch:"Check the lifts back up from Saint-Martin before you drop in.",
+  to:["La Masse: Pointe de la Masse gondola","Saint-Martin: Jérusalem blue all the way down to the village"],
+  home:["Saint-Martin 1 gondola","Saint-Martin Express chair","Ski back down to La Croisette"]},
+ {n:"Val Thorens and Orelle",lb:"Home by 14:45 · Orelle 14:00",best:"Calm, clear, settled weather only",runs:"Val Thorens blues and reds; Orelle: Lory blue, Col de l'Audzin.",watch:"Above 3,000 m: cover face and hands. Cime Caron queues; go early. Avoid in wind or whiteout.",
+  to:["Menuires chair, then Mont de la Chambre chair — or Bruyères 1 and 2 gondolas","Ski Pluviomètre (blue), then Traversée de Montaulever into Val Thorens","For Orelle: Grand Fond funitel from Val Thorens, then ski down to Plan Bouchet"],
+  home:["From Orelle: Rosaël chair or Orelle-Caron gondola back to Val Thorens (these close earliest)","From Val Thorens: ski down the valley via Boulevard des Échauds to Les Bruyères. Flat in places: Nick, keep speed","Les Bruyères to La Croisette on the connecting pistes, or the free valley shuttle bus"]},
+ {n:"Méribel and Mont Vallon",lb:"Leave by 14:15",best:"Good grooming and visibility",runs:"Combe du Vallon and Campagnol (Mont Vallon); Combe Tougnète, Sittelle; wooded Raffort when open.",watch:"Mont Vallon is hard when icy. Plattières queues at peak times.",
+  to:["Roc 1 gondola, then the chairs up to Roc des 3 Marches","Ski down into Méribel-Mottaret","Mont Vallon gondola from Mottaret"],
+  home:["From Mottaret: Plattières gondola up to Roc des 3 Marches (or Côte Brune)","From Méribel centre: Tougnète 1 gondola, then Tougnète 2 chair","Ski down to La Croisette (Gros Tougne from Tougnète)"]},
+ {n:"Courchevel and La Tania",lb:"Turn back 13:00",best:"Strong legs, stable weather, early start",runs:"Pick one: Moriond (Chapelets, Bel Air, Roc Mugnier) or La Tania forest.",watch:"Three valleys away. Go only if the whole return chain is open. Take the lift down if the run to Le Praz is icy. Chenus queues.",
+  to:["Roc 1 gondola and Saint-Martin Express to Tougnète","Ski down to Méribel centre","Saulire Express 1 and 2 gondolas over to Courchevel (or Loze Express)"],
+  home:["Back over the ridge to Méribel: Saulire side or Col de la Loze, whichever the live map shows open","Tougnète 1 gondola, then Tougnète 2 chair","Gros Tougne down to Les Menuires"]}];
+const ol=a=>a.length?`<ol style="margin:4px 0 8px;padding-left:20px">${a.map(x=>`<li style="margin:2px 0">${x}</li>`).join("")}</ol>`:"";
+$("sects").innerHTML=SECT.map(s=>`<details class="sect" style="border-top:1px solid var(--line)"><summary><b>${s.n}</b><span class="lb">${s.lb}</span></summary><div class="small" style="padding-bottom:10px"><p style="margin:0 0 6px"><b>Best when:</b> ${s.best}</p><p style="margin:0 0 6px"><b>Runs:</b> ${s.runs}</p>${s.to.length?`<b>Getting there</b>${ol(s.to)}<b>Getting home</b>${ol(s.home)}`:""}<p style="margin:0"><b>Watch for:</b> ${s.watch}</p></div></details>`).join("")+'<p class="small mut" style="margin:8px 0 0">Lift names from the official 3 Vallées itineraries and our planning doc. Confirm each on the live map: lifts change for works. If a link closes, ask lift staff for the alternative; never take an off-piste shortcut.</p>';
+
+// terrain
+const TT={piste:["Pistes","Marked and patrolled. Ours to ski on our own; check grading and grooming on the day."],lr:["Liberty Ride","Marked, avalanche-controlled, ungroomed. Fine on our own when open; skip when firm or visibility is poor. Orange-bordered freeride runs (Courchevel couloirs) are not for us."],guide:["Guide only","Unmarked, no avalanche control. Only with the guide, with transceiver, shovel and probe."]};
+const GR={b:["Blue","#1f5fd1"],r:["Red","#e1000f"],k:["Black","#101a3a"],o:["Off-piste","#e06c00"],u:["Ungroomed","#e06c00"]};
+const TER=[
+ ["rocbecca","piste","","Roc and Becca groomers","Les Menuires","Home slopes, day 1. Learn the way back to Les Burons."],
+ ["covili","piste","r","Fred Covili","La Masse","2.47 km. Morning sun; only if groomed."],
+ ["jerusalem","piste","b","Jérusalem","Saint-Martin","Long cruise down to the village for lunch."],
+ ["grandlac","piste","b","Grand Lac","Saint-Martin","A long, scenic blue."],
+ ["pelozet","piste","","Pelozet and Verdet","Saint-Martin","Tree-lined; good in flat light."],
+ ["pluvio","piste","b","Pluviomètre","Val Thorens","The way in from Mont de la Chambre."],
+ ["lory","piste","b","Lory","Orelle","The calm, sunny Orelle run. Calm, clear days only."],
+ ["audzin","piste","","Col de l'Audzin","Orelle","High and exposed; check wind."],
+ ["vallon","piste","r","Combe du Vallon","Mont Vallon","Big red; ski it in the morning. Hard when icy."],
+ ["campagnol","piste","","Campagnol","Mont Vallon",""],
+ ["tougnete","piste","","Combe Tougnète and Sittelle","Méribel",""],
+ ["raffort","piste","","Raffort","Méribel","Wooded; when open."],
+ ["moriond","piste","","Chapelets, Bel Air, Roc Mugnier","Courchevel Moriond","Courchevel day only."],
+ ["echauds","piste","","Boulevard des Échauds","Val Thorens → Les Menuires","The way home. Flat in places: keep speed."],
+ ["lrmasse","lr","u","La Masse Liberty Ride","Pointe de la Masse gondola","Look at the slope and snow before committing."],
+ ["pylones","lr","u","Pylônes Liberty Ride","Sunny Express chair","Nearest to the apartment. Check it's open on the live map."],
+ ["riondaz","lr","u","Riondaz Liberty Ride","Saint-Martin Express chair","Black-rated. Not an introduction."],
+ ["lou","guide","o","Lac du Lou descent","Lou Valley","Our guided-day plan. Watch the video chapter together first."],
+ ["yvoses","guide","o","Lac Noir and Les Yvoses","La Masse",""],
+ ["fruit","guide","o","Vallon du Fruit","Mont Vallon",""],
+ ["rosiere","guide","o","La Grande Rosière","Méribel",""],
+ ["combes","guide","o","Les Grandes Combes","Saint-Martin",""]];
+let tf="piste";
+const skied=()=>ls.get("og-skied")||{};
+function skiedBy(id){const d=skied()[id];return typeof d==="string"?[["me",d]]:[]}
+function renderTer(){
+  const mineSk=skied();
+  $("terC").innerHTML=Object.keys(TT).map(k=>`<button class="chip" data-tf="${k}" aria-pressed="${tf===k}">${TT[k][0]}</button>`).join("");
+  $("terRule").textContent=TT[tf][1];
+  const items=TER.filter(t=>t[1]===tf);
+  const done=TER.filter(t=>skiedBy(t[0]).length).length;
+  $("terCount").textContent=done+" of "+TER.length+" skied";
+  $("terList").innerHTML=items.map(t=>{const by=skiedBy(t[0]),me=!!mineSk[t[0]],g=GR[t[2]];
+    return `<div class="ter"><div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>${t[3]}</b>${g?`<span class="grade"><i style="background:${g[1]}"></i>${g[0]}</span>`:""}</div><div class="small mut">${t[4]}${t[5]?" · "+t[5]:""}</div>${by.length?`<div class="small" style="margin-top:4px;color:var(--ok)">✓ Skied ${by.map(([p,d])=>fmt(pd(d)).replace(/^\w+, /,"")).join(" · ")}</div>`:""}</div><button class="chip" data-ski="${t[0]}" aria-pressed="${me}" aria-label="${me?"Undo skied":"Mark skied"}: ${t[3]}">${me?"Skied ✓":"Skied it"}</button></div>`}).join("");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tf],[data-ski]");if(!b)return;
+  if(b.dataset.tf){tf=b.dataset.tf;renderTer();return}
+  const id=b.dataset.ski;if(!TER.some(t=>t[0]===id))return;const sk=Object.assign({},skied());if(sk[id])delete sk[id];else sk[id]=ymd(today());ls.set("og-skied",sk);renderTer()});
+
+document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();const t=$(a.dataset.jump);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
+
+renderTer();
+function route(){const h=(location.hash||"#mountain").slice(1),v=h==="help"?"help":"maps";
+  $("v-maps").classList.toggle("hide",v!=="maps");$("v-help").classList.toggle("hide",v!=="help");
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",(a.getAttribute("href")==="#help")===(v==="help")?"page":"false"));scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+function status(){const s=$("status");
+  if(!("serviceWorker" in navigator)){s.textContent="This browser can't save the guide for offline use.";return}
+  if(navigator.serviceWorker.controller){s.textContent=navigator.onLine?"Saved for offline use ✓":"No signal: working offline ✓";s.classList.add("ok")}
+  else s.textContent="Getting ready for offline use…"}
+addEventListener("online",status);addEventListener("offline",status);
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(status,300)).catch(()=>{$("status").textContent="Couldn't save for offline use. Reopen with signal."});
+  navigator.serviceWorker.addEventListener("controllerchange",status)}
+status();
+}
+</script>
+</body>
+</html>
